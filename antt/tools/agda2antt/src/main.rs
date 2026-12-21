@@ -1273,7 +1273,7 @@ fn emit(
     let overridden = |q: &syntax::QName| {
         let (path, last) = q.text.rsplit_once('.').unwrap_or(("", &q.text));
         let module = spellings.module(path.split("._").next().unwrap_or(path));
-        let file = format!("{}.antt", spellings.name_in(&module, last.into()));
+        let file = emit::override_filename(&spellings.name_in(&module, last.into()));
         overrides.join(module).join(file).is_file()
     };
     let passed = passed::apply(&mut lib, &overridden);
@@ -2997,7 +2997,7 @@ mod fixture_tests {
             let folder = scratch.join("overrides").join(folder);
             std::fs::create_dir_all(&folder).unwrap();
             let text = format!("abbrev pub {name} : ℕ\n{name} = zero\n");
-            std::fs::write(folder.join(format!("{name}.antt")), text).unwrap();
+            std::fs::write(folder.join(crate::emit::override_filename(name)), text).unwrap();
             let dumps = ["Above", "Woven"].map(|m| fixture.join(format!("dumps/{m}.dump")));
             emit(&o, &read_libraries(&o).unwrap(), &dumps).is_ok()
         };

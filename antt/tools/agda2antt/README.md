@@ -205,6 +205,7 @@ the converter would: the converter's spelling (behind its module's name as the p
 declaration (signature and body, plus private helpers), spliced as written (its `use` lines
 lifted out, the blank line after them dropped) in place of the
 generated declaration. The folder and the `use` lines name modules as other files write them, `F.S` and `F`, never `F.Defs`.
+In an override filename only, write `%` as `%25` and `*` as `%2A` so `pushout_iso*` uses `pushout_iso%2A.antt` even on Windows.
 So `x` of a named module is `F.S/x.antt`, or `F/S-x.antt` if the module keeps its dashes; in the other place it is reported as stale.
 An override in `F.S` has a `use` line for what it takes from `F`, and one in `F` has `use L.F.S` if it writes `S.x`.
 
